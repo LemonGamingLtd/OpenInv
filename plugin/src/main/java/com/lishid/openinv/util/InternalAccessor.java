@@ -66,8 +66,8 @@ public class InternalAccessor {
 
   private @Nullable Accessor getAccessor(Logger logger, LanguageManager lang) {
     // Ensure version is in supported range.
-    if (BukkitVersions.MINECRAFT.greaterThan(Version.of(26, 3))
-        || BukkitVersions.MINECRAFT.lessThan(Version.of(1, 21, 11))) {
+    if (BukkitVersions.MINECRAFT.greaterThan(Version.of(26, 4)) // 26.4
+        || BukkitVersions.MINECRAFT.lessThan(Version.of(26, 1))) { // 26.1
       return null;
     }
 
@@ -87,6 +87,9 @@ public class InternalAccessor {
     //}
 
     // Paper or a Paper fork, can use Mojang-mapped internals.
+    if (BukkitVersions.MINECRAFT.greaterThanOrEqual(Version.of(26, 4))) { // 26.4
+      return new com.lishid.openinv.internal.paper26_4.InternalAccessor(logger, lang);
+    }
     if (BukkitVersions.MINECRAFT.greaterThanOrEqual(Version.of(26, 3))) { // 26.3
       return new com.lishid.openinv.internal.paper26_3.InternalAccessor(logger, lang);
     }

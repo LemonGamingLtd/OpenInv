@@ -18,6 +18,7 @@ if (!java.lang.Boolean.getBoolean("jitpack")) {
   project(":openinvcommon").projectDir = file("common")
 
   val internals = listOf(
+    "paper26_4",
     "paper26_3",
     "paper26_2",
     "paper26_1",
